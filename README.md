@@ -4,6 +4,8 @@ TECH 27 final project, Jackson Harris.
 
 Two USGS detectors flag bright spots on the Madeira River in seven Sentinel-1 radar scenes (June 4th to July 10th, 2019), and a lot of those spots aren't dredges. This project trains models to decide which flagged spots sit on a dredge, scored against the analysts' labeled dredges the same way Alessi, Chirico and Millones (2023) scored their detectors. On 34 held-out sites, my final model (logistic regression averaged with a small CNN) gets an F1 of 0.93, vs. 0.75 for the Local method's detections. Across the whole river it gets 0.84, vs. 0.70.
 
+The full write-up is in [`report/Madeira_River_Dredge_Detection_report.pdf`](report/Madeira_River_Dredge_Detection_report.pdf).
+
 ## Contents
 
 | Path | What it is |
@@ -12,6 +14,7 @@ Two USGS detectors flag bright spots on the Madeira River in seven Sentinel-1 ra
 | `notebooks/helpers.py` | The few things every notebook uses: paths, loading the USGS points, reading chips, and the paper-style scoring. |
 | `scripts/candidate_peaks_test.py` | A feasibility test of my own candidate detector, which the models don't use. It returns about 25,000 peaks, and 158 of the 204 labels have a peak within 30m on the same date. The USGS candidates reach 178 with 292 points. |
 | `outputs/` | The figures the notebooks save for the report. |
+| `report/` | The final report (PDF): "Counting gold-mining dredges on the Madeira River with Sentinel-1 radar." |
 | `requirements.txt` | Pinned package versions. |
 
 ## Running it
